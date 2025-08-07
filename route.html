@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Route Selection</title>
+    <link rel="stylesheet" href="route.css">
+</head>
+<body>
+
+    <div id="bus-selection" class="bus-selection-container">
+        <!-- Image at the top -->
+       
+
+        <h2>Select Your Bus Route</h2>
+        <div class="bus-select-wrapper">
+            <select id="bus-route" class="styled-select">
+                <option value="">Select Bus Route</option>
+                <option value="Bus 1 - Sathy-Gobi-Perundurai">Bus 1 - Sathy-Gobi-Perundurai</option>
+                <option value="Bus 2 - Sathy-Puliampatti-Anukur">Bus 2 - Sathy-Puliampatti-Anukur</option>
+                <option value="Bus 3 - Sathy-Gobi-Erode">Bus 3 - Sathy-Gobi-Erode</option>
+                <option value="Bus 4 - Sathy-Puliampatti-Avinashi">Bus 4 - Sathy-Puliampatti-Avinashi</option>
+            </select>
+        </div>
+        <button class="select-button" onclick="selectBusRoute()">Submit</button>
+
+        <p class="route-info">Display the available route</p>
+    </div>
+
+    <script>
+        function selectBusRoute() {
+            const busRoute = document.getElementById('bus-route').value;
+            if (busRoute) {
+                // Store the selected bus route in localStorage
+                localStorage.setItem('busRoute', busRoute);
+
+                // Redirect to the dashboard.html page
+                window.location.href = "bus_seat_booking.html";
+            } else {
+                alert('Please select a bus route!');
+            }
+        }
+    </script>
+</body>
+</html>

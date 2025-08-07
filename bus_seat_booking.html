@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Seat Reservation</title>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #042a5e, #36b3e5);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 50px) 80px repeat(3, 50px);
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .seat {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            color: black;
+        }
+        .female { background: pink; }
+        .male { background: lightblue; }
+        .booked { background: green; cursor: not-allowed; color: white; }
+        .special { background: lightgreen; }
+        .gap { width: 80px; }
+        .legend {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+        .legend div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+        .confirm-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            background: #ff9800;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .confirm-btn:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+<body>
+    <h2>Bus Seat Booking</h2>
+    <p>Select your seat</p>
+    <div class="container">
+        <div class="seat-grid">
+            <!-- Special Seats First -->
+            <div class="seat special">1</div>
+            <div class="seat special">2</div>
+            <div class="gap"></div>
+            <div class="seat special">3</div>
+            <div class="seat special">4</div>
+            <div class="seat special">5</div>
+
+            <!-- Female Seats -->
+            <div class="seat female">6</div>
+            <div class="seat female">7</div>
+            <div class="gap"></div>
+            <div class="seat female">8</div>
+            <div class="seat female">9</div>
+            <div class="seat female">10</div>
+            
+            <div class="seat female">11</div>
+            <div class="seat female">12</div>
+            <div class="gap"></div>
+            <div class="seat female">13</div>
+            <div class="seat female">14</div>
+            <div class="seat female">15</div>
+            
+            <div class="seat female">16</div>
+            <div class="seat female">17</div>
+            <div class="gap"></div>
+            <div class="seat female">18</div>
+            <div class="seat female">19</div>
+            <div class="seat female">20</div>
+            
+            <div class="seat female">21</div>
+            <div class="seat female">22</div>
+            <div class="gap"></div>
+            <div class="seat female">23</div>
+            <div class="seat female">24</div>
+            <div class="seat female">25</div>
+            
+            <!-- Male Seats -->
+            <div class="seat male">26</div>
+            <div class="seat male">27</div>
+            <div class="gap"></div>
+            <div class="seat male">28</div>
+            <div class="seat male">29</div>
+            <div class="seat male">30</div>
+            
+            <div class="seat male">31</div>
+            <div class="seat male">32</div>
+            <div class="gap"></div>
+            <div class="seat male">33</div>
+            <div class="seat male">34</div>
+            <div class="seat male">35</div>
+            
+            <div class="seat male">36</div>
+            <div class="seat male">37</div>
+            <div class="gap"></div>
+            <div class="seat male">38</div>
+            <div class="seat male">39</div>
+            <div class="seat male">40</div>
+            
+            <div class="seat male">41</div>
+            <div class="seat male">42</div>
+            <div class="seat male">43</div>
+            <div class="seat male">44</div>
+            <div class="seat male">45</div>
+            <div class="seat male">46</div>
+            <div class="seat male">47</div>
+            <div class="seat male">48</div>
+            <div class="seat male">49</div>
+            <div class="seat male">50</div>
+            <div class="seat male">51</div>
+        </div>
+    </div>
+
+    <!-- Seat Type Legend -->
+    <div class="legend">
+        <div><div class="legend-box special"></div> Special Seats</div>
+        <div><div class="legend-box female"></div> Female Seats</div>
+        <div><div class="legend-box male"></div> Male Seats</div>
+        <div><div class="legend-box booked"></div> Booked Seats</div>
+    </div>
+
+    <!-- Confirm Button -->
+    <button class="confirm-btn">Confirm Booking</button>
+
+    <script>
+        document.querySelectorAll('.seat').forEach(seat => {
+            seat.addEventListener('click', function () {
+                if (!this.classList.contains('booked')) {
+                    this.classList.toggle('booked');
+                }
+            });
+        });
+
+        document.querySelector('.confirm-btn').addEventListener('click', function () {
+            window.location.href = 'dashboard.html'; // Redirect to dashboard.html
+        });
+    </script>
+</body>
+</html>

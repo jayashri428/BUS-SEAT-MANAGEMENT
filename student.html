@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Enter Student Details</h2>
+            <form onsubmit="submitDetails(event)">
+                <div class="input-group">
+                    <input type="text" placeholder="Student Name" required id="studentName">
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Register ID" required id="registerID">
+                </div>
+                <!-- Gender selection added -->
+                <div class="input-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function submitDetails(event) {
+            event.preventDefault(); // Prevent the default form submission behavior
+
+            // Save student name, register ID, and gender to localStorage
+            const studentName = document.getElementById('studentName').value;
+            const registerID = document.getElementById('registerID').value;
+            const gender = document.getElementById('gender').value;
+            localStorage.setItem('studentName', studentName);
+            localStorage.setItem('registerID', registerID);
+            localStorage.setItem('gender', gender);
+
+            // Redirect to the next page route.html
+            window.location.href = "route.html";
+        }
+    </script>
+
+</body>
+</html>

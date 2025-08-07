@@ -1,0 +1,134 @@
+/* Universal reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Body styling with background image */
+body {
+    height: 100vh;
+    background: url('image.png') no-repeat center center fixed;
+    background-size: cover; /* Ensures the background covers the entire viewport */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f5f5f5; /* Light text color for better contrast */
+}
+
+/* Background overlay */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75); /* Dark overlay for better readability */
+    z-index: 0;
+}
+
+/* Login container */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Ensures the card appears above the overlay */
+}
+
+/* Login card */
+.login-card {
+    background-color: rgba(37, 28, 6, 0.95); /* Darker semi-transparent background */
+    border-radius: 12px;
+    padding: 40px;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(240, 235, 244, 0.6); /* Darker shadow for contrast */
+}
+
+/* Title styling */
+.login-card h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #f3f1f8; /* Light title color */
+    font-weight: bold;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif /* New font style for title */
+}
+
+/* Input group styling */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    padding-left: 40px;
+    border-radius: 5px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #e8e8e8; /* Light text color */
+    outline: none;
+    font-size: 16px;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6); /* Placeholder color */
+}
+
+.input-group .icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'FontAwesome';
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+}
+
+/* Button styling */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4b0718; /* Bright cyan for button */
+    border: none;
+    border-radius: 30px;
+    color: #ffffff; /* White button text */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #f0dde1; /* Slightly darker cyan on hover */
+}
+
+button:focus {
+    outline: none; /* Removes the button outline when clicked */
+}
+
+/* Register link styling */
+.register {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Logo styling inside the login card */
+.logo {
+    display: block;
+    margin: 0 auto 20px auto; /* Center the logo with some bottom margin */
+    width: 80px;
+    height: auto;
+}

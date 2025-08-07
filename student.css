@@ -1,0 +1,137 @@
+/* Universal reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Body styling with background image */
+body {
+    height: 100vh;
+    background: url('image.png') no-repeat center center fixed; /* Add your background image */
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Transparent overlay */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Dark overlay for better contrast */
+    z-index: 1;
+}
+
+/* Login container */
+.login-container {
+    position: relative;
+    z-index: 2; /* Above the overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Login card */
+.login-card {
+    background-color: rgba(241, 83, 83, 0.9); /* Slightly transparent white background */
+    border-radius: 15px;
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+/* Title style */
+.login-card h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #0d3b53; /* Dark blue title */
+    font-weight: bold;
+}
+
+/* Input group styling */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 10px;
+    padding-left: 50px;
+    border: 2px solid #ccc;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Placeholder color */
+.input-group input::placeholder, .input-group select::placeholder {
+    color: #999;
+}
+
+/* Button styling */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d3b53; /* Dark blue background for button */
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #09283d; /* Slightly darker on hover */
+}
+
+/* Gender select styling */
+.input-group select {
+    background-color: white;
+}
+
+/* Optional icon styling */
+.input-group::before {
+    content: '\f007'; /* Font Awesome user icon for student name */
+    font-family: 'FontAwesome';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.input-group:nth-child(2)::before {
+    content: '\f2bb'; /* Font Awesome id-badge icon for Register ID */
+}
+
+.input-group select::before {
+    content: '\f183'; /* Font Awesome icon for gender (You can change this as needed) */
+}
+
+/* Ensure the form button is aligned and full width */
+form {
+    width: 100%;
+}
+
+/* Additional styling for form submission status */
+.success-message {
+    display: none;
+    color: green;
+    font-weight: bold;
+    margin-top: 20px;
+}

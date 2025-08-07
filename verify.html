@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Verification</title>
+    <link rel="stylesheet" href="verify.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Verify Your Role</h2>
+            <button onclick="setRole('student')">I am a Student</button>
+            <button onclick="setRole('admin')">I am an Admin</button>
+        </div>
+    </div>
+
+    <script>
+        function setRole(role) {
+            if (role === 'student') {
+                // Redirect to student.html
+                window.location.href = "student.html";
+            } else if (role === 'admin') {
+                // Redirect to admin dashboard or admin.html (if exists)
+                window.location.href = "admin-dashboard.html";
+            }
+        }
+    </script>
+
+</body>
+</html>
